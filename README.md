@@ -1,5 +1,7 @@
 # Map Seed Selector
 
+Current release: 1.1.54. Clarified automatic configuration creation. Saved seeds and map-selection behavior are unchanged.
+
 **D2RLoader plugin by MadMike · v0.1.54**
 
 Choose a saved map seed from Offline character selection, or add one from the Add Seed prompt. The selected seed is applied when the game creates a map.

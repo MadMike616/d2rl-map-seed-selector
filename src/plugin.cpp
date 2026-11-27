@@ -228,7 +228,7 @@ constexpr D2RL::PluginInfo Info{
     .abiVersion = D2RL_PLUGIN_ABI_VERSION,
     .id = "map-seed-selector",
     .name = "Map Seed Selector",
-    .version = "0.1.54",
+    .version = "1.1.54",
     .author = "MadMike",
     .description = "Selects configured offline map seeds on the character screen.",
     .flags = D2RL::PluginFlags::Client | D2RL::PluginFlags::NativeHooks,
@@ -1369,13 +1369,6 @@ void CacheSeedDropdownScreenRect(
 
     if (!LegacyScreenRectMappingLogged.exchange(true,
             std::memory_order_acq_rel)) {
-        D2RL::LogInfoF(context,
-            "MapSeedSelector: using legacy dropdown hit-test mapping (layout=%d,%d %dx%d; client=%ldx%ld; scale=%.4f; screen=%.1f,%.1f %.1fx%.1f).",
-            panelX + localRect.x, panelY + localRect.y,
-            localRect.width, localRect.height,
-            static_cast<long>(clientRect.right - clientRect.left),
-            static_cast<long>(clientHeight), uiScale,
-            screenX, screenY, screenWidth, screenHeight);
     }
 }
 
@@ -2298,10 +2291,6 @@ auto __cdecl OnUiMessage(const D2RL::PluginContext* context,
     if (target == "FrontEndNavigation"
             || (target == "PanelManager"
                 && (command == "OpenPanel" || command == "ClosePanel"))) {
-        D2RL::LogInfoF(context,
-            "MapSeedSelector: UI event target=%s command=%s text=%s",
-            event->target, event->command,
-            event->text != nullptr ? event->text : "");
     }
 
     if (target == "MapSeedSelector" && command == "SeedChanged") {

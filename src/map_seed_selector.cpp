@@ -571,15 +571,6 @@ auto InstallEarlierSeedPathHooks(
     const auto matchC = CheckWitness(context, SavedSeedCopyCWitnessRva,
         SavedSeedCopyCWitness);
 
-    D2RL::LogInfoF(context,
-        "MapSeedSelector: saved-seed copy fingerprint A at D2R+0x4210BA: %s",
-        matchA ? "match" : "mismatch");
-    D2RL::LogInfoF(context,
-        "MapSeedSelector: saved-seed copy fingerprint B at D2R+0x532432: %s",
-        matchB ? "match" : "mismatch");
-    D2RL::LogInfoF(context,
-        "MapSeedSelector: saved-seed copy fingerprint C at D2R+0x532B63: %s",
-        matchC ? "match" : "mismatch");
     if (!matchA || !matchB || !matchC) {
         context->LogWarn(
             "MapSeedSelector: an earlier saved-seed copy fingerprint did not match; the seed picker is disabled without installing those hooks.");
@@ -628,8 +619,6 @@ auto InstallEarlierSeedPathHooks(
         return false;
     }
 
-    context->LogInfo(
-        "MapSeedSelector: all three guarded saved-seed copy hooks were installed; they preserve matching character seeds and inject the selected seed when it differs.");
     return true;
 }
 
@@ -652,8 +641,6 @@ auto InstallGameSeedIngressHook(
             "MapSeedSelector: Game+0x12C seed-consumer hook could not be installed.");
         return false;
     }
-    context->LogInfo(
-        "MapSeedSelector: guarded Game+0x12C seed-consumer hook installed at D2R+0x48AADB; it avoids rewriting an already-matching saved seed.");
     return true;
 }
 

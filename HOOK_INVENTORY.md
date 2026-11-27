@@ -6,9 +6,9 @@
 |---|---|
 | Plugin name | Map Seed Selector |
 | Plugin ID | map-seed-selector |
-| Release version | 0.1.54 |
-| Inventory updated | 2026-11-09 |
-| Source revision | Release tag v0.1.54 |
+| Release version | 1.1.54 |
+| Inventory updated | 2026-11-27 |
+| Source revision | v1.1.54 release source |
 | D2R build(s) audited | Not validated |
 | D2RLoader SDK / Plugin ABI | PluginSDK 0.4.0 / Plugin ABI 4 |
 | Audit status | Complete |
@@ -39,3 +39,5 @@ Numeric addresses below are RVAs. Hook-site behavior and guards were checked aga
 ## Audit notes
 
 The required native-hook fingerprints fail closed and disable seed selection when expected bytes do not match. The plugin does not enforce a D2R version number. The optional DRLG post-write observer was removed; remaining native-hook addresses and expected bytes are unchanged from v0.1.53. The prior diagnostic build was checked in-game, but the release build itself was not launched.
+
+Release 1.1.54 review: no native hook, patch, vtable, or OS input/message hook targets changed. Existing validation limits remain applicable.
