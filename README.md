@@ -22,7 +22,7 @@ Keep **Generate new map layouts** turned off for the intended static map-seed be
 
 ## Configuration
 
-The configuration is `d2rloader/config/map-seed-selector.toml`. The shipped template has no seed entries. Add seed blocks at the end of the file:
+The configuration is `d2rloader/config/map-seed-selector.toml`. The automatically created default configuration has no seed entries. Add seed blocks at the end of the file:
 
 ```toml
 config_version = 1
@@ -68,7 +68,9 @@ cmake --build build --target map_seed_selector
 
 ## Install
 
-Copy `d2rl-map-seed-selector.dll` to D2RLoader's global `d2rloader/plugins/` folder or the active mod's plugin folder. Copy the seedless `map-seed-selector.toml` template to `d2rloader/config/` if the plugin has not created a configuration yet. Restart D2RLoader after replacing the DLL.
+Copy `d2rl-map-seed-selector.dll` to D2RLoader's global `d2rloader/plugins/` folder or the active mod's plugin folder. First launch creates `d2rloader/config/map-seed-selector.toml` automatically. Keep an existing TOML when updating to preserve settings and saved seeds. Restart D2RLoader after replacing the DLL.
+
+Download `SHA256SUMS.txt` from the same release to verify the DLL.
 
 ## License
 
