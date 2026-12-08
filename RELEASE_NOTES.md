@@ -1,7 +1,6 @@
-## Changes
+# Map Seed Selector 1.1.57
 
-- Removed verbose UI and native-layout diagnostic traces and clarified automatic configuration creation. Saved seeds and map-selection behavior are unchanged.
+- Restore native selector text, layout and original dropdown artwork on D2RLoader 1.4.1.
+- Retain saved seeds and selection behavior.
 
-## Compatibility
-
-Windows x64; D2RLoader PluginSDK 0.4.0 / Plugin ABI 4. Existing native layout checks and previously documented testing limits remain applicable. This maintenance build has not been retested in-game.
+Windows x64; D2RLoader 1.4.1-beta, Plugin ABI 5. Preserve existing configuration and user data when updating.

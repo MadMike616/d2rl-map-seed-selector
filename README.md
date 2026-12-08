@@ -1,6 +1,6 @@
 # Map Seed Selector
 
-Current release: 1.1.54. Clarified automatic configuration creation. Saved seeds and map-selection behavior are unchanged.
+Current release: **1.1.57**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.5.0, pinned to `8d6bf3633554800f0f870d9ae84fc1935ce223a3`. Existing native byte/layout validation remains enabled.
 
 **D2RLoader plugin by MadMike · v0.1.54**
 
@@ -53,7 +53,7 @@ In the Add Seed prompt, Tab switches between fields, Enter adds the seed, and Es
 
 ## Compatibility
 
-The plugin targets D2RLoader plugin ABI 4 and uses the official PluginSDK 0.4.0. It operates in Offline character selection; seed overrides are disabled on the online selection route. Before installing game hooks, it checks expected instruction bytes and disables seed injection if the layout does not match. The selector uses native dropdown callbacks when available, with a D2R-styled fallback.
+The plugin targets D2RLoader plugin ABI 5 and uses the official PluginSDK 0.5.0. It operates in Offline character selection; seed overrides are disabled on the online selection route. Before installing game hooks, it checks expected instruction bytes and disables seed injection if the layout does not match. The selector uses native dropdown callbacks when available, with a D2R-styled fallback.
 
 ## Build
 
@@ -77,3 +77,8 @@ Download `SHA256SUMS.txt` from the same release to verify the DLL.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
+If you redistribute this plugin or a modified version, credit to **MadMike** in your README or release description is appreciated. This credit is optional under the MIT License and is not an additional license condition. MIT's copyright and license notice requirements still apply.
+
+ABI 5 configuration: embedded defaults include `[iht] exclude = false`; existing exclusion choices and settings are retained. A previously absent loader TOML can be created from these defaults on first load.

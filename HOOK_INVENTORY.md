@@ -6,11 +6,11 @@
 |---|---|
 | Plugin name | Map Seed Selector |
 | Plugin ID | map-seed-selector |
-| Release version | 1.1.54 |
-| Inventory updated | 2026-11-27 |
-| Source revision | v1.1.54 release source |
-| D2R build(s) audited | Not validated |
-| D2RLoader SDK / Plugin ABI | PluginSDK 0.4.0 / Plugin ABI 4 |
+| Release version | 1.1.57 |
+| Inventory updated | 2026-12-08 |
+| Source revision | Release runtime/config SHA-256 90207f3c622dd7c0d74a0a737fd25fc28f11ebedd9d6903532eaa9b3d373b779 |
+| D2R build(s) audited | D2R 3.4.95032 / loader-Core 1.4.1 read-only code; in-game retest pending |
+| D2RLoader SDK / Plugin ABI | SDK 0.5.0, ABI 5 |
 | Audit status | Complete |
 
 ## Scope and method
@@ -41,3 +41,12 @@ Numeric addresses below are RVAs. Hook-site behavior and guards were checked aga
 The required native-hook fingerprints fail closed and disable seed selection when expected bytes do not match. The plugin does not enforce a D2R version number. The optional DRLG post-write observer was removed; remaining native-hook addresses and expected bytes are unchanged from v0.1.53. The prior diagnostic build was checked in-game, but the release build itself was not launched.
 
 Release 1.1.54 review: no native hook, patch, vtable, or OS input/message hook targets changed. Existing validation limits remain applicable.
+
+ABI 5 migration (2026-12-06): source-owned hook sites and expected-byte witnesses are retained from this plugin's own baseline. Rebuilt for D2RLoader 1.4.0-beta. Existing audit limitations remain; in-game verification is pending.
+
+2026-12-07 loader 1.4.1 repair: Explicit native dropdown text/background geometry and style; collapsed dropdown no longer vertically centers inside its expanded reservation. Seed storage and native seed hooks are unchanged. In-game feature/lifecycle checks remain pending. Historical audit notes above describe their stated baseline, not new runtime validation.
+
+2026-12-07 follow-up: Restores the ordinary dropdownbutton artwork used by the original composed selector; keeps the explicit text and geometry fixes. No native interception sites changed. Historical runtime claims above apply only to their named older baseline.
+
+
+Release preparation 2026-12-08: verified against the authoritative repaired source. Native profiles, assembly adapters, interception addresses and expected byte contracts are unchanged. Only the normal-probability Release build is distributed.

@@ -17,3 +17,6 @@ expand_direction = "below"
 
 # Seed values are unsigned 32-bit integers in decimal or hexadecimal.
 # Names are optional. Blank or non-ASCII names display the seed instead.
+
+[iht]
+exclude = false

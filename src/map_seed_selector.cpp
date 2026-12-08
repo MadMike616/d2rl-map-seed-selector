@@ -780,18 +780,15 @@ auto PanelHeight() noexcept -> std::int32_t {
 }
 
 auto DropdownTop() noexcept -> std::int32_t {
-    if (!NativeDropdownAvailable) {
-        switch (SeedLabelPosition) {
-        case LabelPosition::Above:
-            return SelectorTitleHeight + MenuGap;
-        case LabelPosition::Below:
-            return 0;
-        case LabelPosition::Left:
-        case LabelPosition::Right:
-            return (PanelHeight() - DropdownHeight) / 2;
-        }
+    // Keep the collapsed control beside Add Seed. Expanded-list clearance
+    // must not move the collapsed control away from the configured anchor.
+    switch (SeedLabelPosition) {
+    case LabelPosition::Above: return SelectorTitleHeight + MenuGap;
+    case LabelPosition::Below:
+    case LabelPosition::Left:
+    case LabelPosition::Right: return 0;
     }
-    return PanelHeight() / 2 - DropdownHeight / 2;
+    return 0;
 }
 
 auto OptionsPanelHeight() noexcept -> std::int32_t {
@@ -1145,6 +1142,27 @@ auto BuildLayoutChildren() -> std::string {
     result += R"json(, "height": )json";
     result += std::to_string(DropdownHeight);
     result += R"json( },
+        "background": {
+          "anchor": { "x": 0, "y": 0 },
+          "rect": { "x": 0, "y": 0, "width": 448, "height": 56 },
+          "filename": "PANEL/dropdownbutton_center",
+          "leftCap/filename": "PANEL/dropdownbutton_left",
+          "rightCap/filename": "PANEL/dropdownbutton_right"
+        },
+        "pressedFrame": 1,
+        "disabledFrame": 2,
+        "hoveredFrame": 3,
+        "text/rect": { "x": 0, "y": 0, "width": 448, "height": 56, "scale": 1 },
+        "text/anchor": { "x": 0, "y": 0 },
+        "textMargin": { "left": 12, "right": 48 },
+        "text/style": {
+          "fontFace": "Exocet", "fontColor": "$FontColorLightGold",
+          "pointSize": 26, "spacing": "$MinimumSpacing",
+          "alignment": { "h": "center", "v": "center" },
+          "options": { "lineWrap": false }
+        },
+        "text/truncateWithEllipsis": true,
+        "textColor": "$FontColorLightGold",
         "states": [
 )json";
     for (std::size_t visualRow = 0; visualRow < optionCount; ++visualRow) {

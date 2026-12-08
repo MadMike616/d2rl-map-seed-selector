@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.29)
 
-project(MapSeedSelector VERSION 1.1.54 LANGUAGES CXX RC ASM_MASM)
+project(MapSeedSelector VERSION 1.1.57 LANGUAGES CXX RC ASM_MASM)
 
 include(FetchContent)
 
@@ -9,7 +9,7 @@ set(D2RLPLUGIN_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     D2RLoaderPluginSDK
     GIT_REPOSITORY https://github.com/D2RLoader/PluginSDK.git
-    GIT_TAG 03a5af9e0feb3f95f95e148e330e01f6635950df
+    GIT_TAG 8d6bf3633554800f0f870d9ae84fc1935ce223a3
     GIT_PROGRESS TRUE
 )
 FetchContent_MakeAvailable(D2RLoaderPluginSDK)

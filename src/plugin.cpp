@@ -221,6 +221,9 @@ expand_direction = "below"
 
 # Seed values are unsigned 32-bit integers in decimal or hexadecimal.
 # Names are optional. Blank or non-ASCII names display the seed instead.
+
+[iht]
+exclude = false
 )toml";
 
 constexpr D2RL::PluginInfo Info{
@@ -228,7 +231,7 @@ constexpr D2RL::PluginInfo Info{
     .abiVersion = D2RL_PLUGIN_ABI_VERSION,
     .id = "map-seed-selector",
     .name = "Map Seed Selector",
-    .version = "1.1.54",
+    .version = "1.1.57",
     .author = "MadMike",
     .description = "Selects configured offline map seeds on the character screen.",
     .flags = D2RL::PluginFlags::Client | D2RL::PluginFlags::NativeHooks,

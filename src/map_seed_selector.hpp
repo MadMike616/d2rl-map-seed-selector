@@ -11,6 +11,8 @@
 
 namespace MapSeedSelector {
 
+inline constexpr bool DiagnosticLogging = false;
+
 [[nodiscard]] auto Initialize(const D2RL::PluginContext* context) noexcept -> bool;
 [[nodiscard]] auto IsAvailable() noexcept -> bool;
 void SetWidgetService(const D2RL::WidgetService* service,
