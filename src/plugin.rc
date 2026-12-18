@@ -1,11 +1,12 @@
+#include "release_version.h"
 #include <D2RLPlugin/resource.h>
 #include <D2RLPlugin/version.h>
 
 D2RL_PLUGIN_MANIFEST_RESOURCE_ID RCDATA { D2RL_PLUGIN_RESOURCE_DWORD(D2RL_PLUGIN_ABI_VERSION) }
 
 1 VERSIONINFO
-FILEVERSION 1,1,57,0
-PRODUCTVERSION 1,1,57,0
+FILEVERSION PLUGIN_VERSION_RESOURCE
+PRODUCTVERSION PLUGIN_VERSION_RESOURCE
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
@@ -14,11 +15,11 @@ BEGIN
       VALUE "CompanyName", "MadMike"
       VALUE "Author", "MadMike"
       VALUE "FileDescription", "Selects configured offline map seeds."
-      VALUE "FileVersion", "1.1.57"
+      VALUE "FileVersion", PLUGIN_VERSION
       VALUE "InternalName", "map-seed-selector"
       VALUE "OriginalFilename", "d2rl-map-seed-selector.dll"
       VALUE "ProductName", "Map Seed Selector"
-      VALUE "ProductVersion", "1.1.57"
+      VALUE "ProductVersion", PLUGIN_VERSION
     END
   END
   BLOCK "VarFileInfo"

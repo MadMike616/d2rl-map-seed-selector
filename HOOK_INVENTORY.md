@@ -6,9 +6,9 @@
 |---|---|
 | Plugin name | Map Seed Selector |
 | Plugin ID | map-seed-selector |
-| Release version | 1.1.57 |
-| Inventory updated | 2026-12-08 |
-| Source revision | Release runtime/config SHA-256 90207f3c622dd7c0d74a0a737fd25fc28f11ebedd9d6903532eaa9b3d373b779 |
+| Release version | 1.1.58 |
+| Inventory updated | 2026-12-18 |
+| Source revision | v1.1.58 release source; exact commit recorded in release-manifest.json |
 | D2R build(s) audited | D2R 3.4.95032 / loader-Core 1.4.1 read-only code; in-game retest pending |
 | D2RLoader SDK / Plugin ABI | SDK 0.5.0, ABI 5 |
 | Audit status | Complete |
@@ -50,3 +50,7 @@ ABI 5 migration (2026-12-06): source-owned hook sites and expected-byte witnesse
 
 
 Release preparation 2026-12-08: verified against the authoritative repaired source. Native profiles, assembly adapters, interception addresses and expected byte contracts are unchanged. Only the normal-probability Release build is distributed.
+
+2026-12-17 delete-prompt fix: closes the native `DropdownListContents` panel through the SDK UI message service before opening confirmation. No native interception sites, assembly adapters, or expected byte contracts changed. In-game confirmation is pending.
+
+2026-12-18 release review: native interception sites, byte guards and data formats are unchanged from this plugin’s maintained baseline. Build/package changes introduce no additional hooks. Release-specific automated checks and game-test limits are recorded in the release manifest.

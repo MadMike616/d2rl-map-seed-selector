@@ -1,3 +1,4 @@
+#include "release_version.h"
 #include <D2RLPlugin/api.h>
 #include <D2RLPlugin/lifecycle_events.h>
 #include <D2RLPlugin/logging.h>
@@ -231,7 +232,7 @@ constexpr D2RL::PluginInfo Info{
     .abiVersion = D2RL_PLUGIN_ABI_VERSION,
     .id = "map-seed-selector",
     .name = "Map Seed Selector",
-    .version = "1.1.57",
+    .version = PLUGIN_VERSION,
     .author = "MadMike",
     .description = "Selects configured offline map seeds on the character screen.",
     .flags = D2RL::PluginFlags::Client | D2RL::PluginFlags::NativeHooks,
@@ -1264,8 +1265,29 @@ void OpenDeleteSeedDialog(const D2RL::PluginContext* context,
         context->LogWarn("MapSeedSelector: delete confirmation dialog could not be prepared.");
         return;
     }
-    if (OptionsPanelHandle != D2RL::Panels::InvalidHandle) {
-        (void)PanelService->closePanel(context, OptionsPanelHandle);
+    if (NativeDropdownAvailable) {
+        // Native dropdown rows belong to a separate game panel, so closing
+        // the fallback options panel does not dismiss the native list.
+        const D2RL::Widgets::UiAction closeDropdown{
+            .structSize = D2RL::Widgets::UiActionSize,
+            .flags = 0,
+            .target = "PanelManager",
+            .command = "ClosePanel",
+            .text = "DropdownListContents",
+        };
+        if (WidgetService == nullptr
+                || WidgetService->dispatchUiAction == nullptr
+                || WidgetService->dispatchUiAction(context, &closeDropdown)
+                    != D2RL::Widgets::Result::Success) {
+            context->LogWarn("MapSeedSelector: the native seed list could not be closed for deletion.");
+            return;
+        }
+    } else if (OptionsPanelHandle != D2RL::Panels::InvalidHandle) {
+        if (PanelService->closePanel(context, OptionsPanelHandle)
+                != D2RL::Panels::Result::Success) {
+            context->LogWarn("MapSeedSelector: the seed list could not be closed for deletion.");
+            return;
+        }
         MarkSelectorPanelClosed(ActivePanelSlot, true);
     }
     PendingDeleteSeedIndex.store(seedIndex, std::memory_order_release);

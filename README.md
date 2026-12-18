@@ -1,8 +1,8 @@
 # Map Seed Selector
 
-Current release: **1.1.57**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.5.0, pinned to `8d6bf3633554800f0f870d9ae84fc1935ce223a3`. Existing native byte/layout validation remains enabled.
+Current release: **1.1.58**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.5.0, pinned to `8d6bf3633554800f0f870d9ae84fc1935ce223a3`. Existing native byte/layout validation remains enabled.
 
-**D2RLoader plugin by MadMike · v0.1.54**
+**D2RLoader plugin by MadMike · v1.1.58**
 
 Choose a saved map seed from Offline character selection, or add one from the Add Seed prompt. The selected seed is applied when the game creates a map.
 
@@ -10,7 +10,7 @@ Choose a saved map seed from Offline character selection, or add one from the Ad
 
 - **Off** uses the game's normal per-character map behavior while keeping the selector visible.
 - Saved seeds can have names; blank or unreadable names display the seed value.
-- Right-click a saved seed in the expanded list to open a delete confirmation.
+- Right-click a saved seed in the expanded list to close the dropdown and open a delete confirmation.
 - Add seeds in-game with a name and a decimal or hexadecimal seed. New entries are saved and selected immediately.
 - The question button on the Add Seed prompt opens the last-seed panel. It displays the last gameplay seed in decimal and copies it to the clipboard. Click the question button again to close the panel.
 - The selector, label, and Add Seed button share one position anchor. Label placement and dropdown expansion direction are configurable.
@@ -86,3 +86,7 @@ ABI 5 configuration: embedded defaults include `[iht] exclude = false`; existing
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for release history.
+
+## Building
+
+See [BUILD.md](BUILD.md) for build, test and package commands.

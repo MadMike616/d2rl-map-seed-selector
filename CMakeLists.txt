@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.29)
 
-project(MapSeedSelector VERSION 1.1.57 LANGUAGES CXX RC ASM_MASM)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" RELEASE_VERSION LIMIT_COUNT 1)
+project(MapSeedSelector VERSION ${RELEASE_VERSION} LANGUAGES CXX RC ASM_MASM)
 
 include(FetchContent)
 
@@ -8,9 +9,7 @@ set(D2RLPLUGIN_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(D2RLPLUGIN_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     D2RLoaderPluginSDK
-    GIT_REPOSITORY https://github.com/D2RLoader/PluginSDK.git
-    GIT_TAG 8d6bf3633554800f0f870d9ae84fc1935ce223a3
-    GIT_PROGRESS TRUE
+    SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/PluginSDK"
 )
 FetchContent_MakeAvailable(D2RLoaderPluginSDK)
 
@@ -113,3 +112,37 @@ if(MSVC)
     )
     target_link_options(map_seed_selector PRIVATE /INCREMENTAL:NO /Brepro)
 endif()
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(delete_prompt_tests tests/delete_prompt_tests.cpp src/native_dropdown_art.cpp src/map_seed_selector.asm)
+  target_include_directories(delete_prompt_tests PRIVATE src "${MAP_SEED_SELECTOR_GENERATED_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/generated")
+  target_link_libraries(delete_prompt_tests PRIVATE D2RLPlugin::D2RLPlugin User32)
+  target_compile_features(delete_prompt_tests PRIVATE cxx_std_20)
+  target_compile_definitions(delete_prompt_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
+  target_compile_options(delete_prompt_tests PRIVATE $<$<COMPILE_LANGUAGE:CXX>:/EHsc;/utf-8;/W4>)
+  add_test(NAME delete_prompt COMMAND delete_prompt_tests)
+endif()
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/verify_sdk.py" "${CMAKE_CURRENT_SOURCE_DIR}/third_party/PluginSDK" COMMAND_ERROR_IS_FATAL ANY)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION")
+string(REPLACE "." "," PLUGIN_VERSION_RESOURCE "${PROJECT_VERSION},0")
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/generated")
+configure_file(cmake/release_version.h.in generated/release_version.h @ONLY)
+target_include_directories(map_seed_selector PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated")
+set(release_docs README.md BUILD.md CHANGELOG.md LICENSE HOOK_INVENTORY.md SDK-0.5.0-LICENSE COMPATIBILITY.md)
+install(TARGETS map_seed_selector RUNTIME DESTINATION d2rloader/plugins COMPONENT Runtime)
+install(FILES ${release_docs} DESTINATION d2rloader/plugins/map-seed-selector COMPONENT Runtime)
+set(source_root "map-seed-selector-${PROJECT_VERSION}-source")
+install(FILES ${release_docs} VERSION CMakeLists.txt CMakePresets.json .gitattributes .gitignore DESTINATION "${source_root}" COMPONENT Source)
+install(DIRECTORY src config resources tools tests cmake third_party DESTINATION "${source_root}" COMPONENT Source PATTERN "__pycache__" EXCLUDE)
+set(CPACK_GENERATOR ZIP)
+set(CPACK_PACKAGE_NAME map-seed-selector)
+set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+set(CPACK_PACKAGE_VENDOR MadMike)
+set(CPACK_ARCHIVE_COMPONENT_INSTALL ON)
+set(CPACK_COMPONENTS_ALL Runtime Source)
+set(CPACK_ARCHIVE_RUNTIME_FILE_NAME "map-seed-selector-${PROJECT_VERSION}-windows-x64")
+set(CPACK_ARCHIVE_SOURCE_FILE_NAME "map-seed-selector-${PROJECT_VERSION}-source")
+include(CPack)
