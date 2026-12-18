@@ -1,4 +1,6 @@
-# Map Seed Selector 1.1.57
+# Changelog
+
+## 1.1.57
 
 - Restore native selector text, layout and original dropdown artwork on D2RLoader 1.4.1.
 - Retain saved seeds and selection behavior.
